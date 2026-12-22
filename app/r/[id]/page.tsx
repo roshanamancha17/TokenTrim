@@ -38,6 +38,11 @@ export default async function Report({ params }: Props) {
         <div className="stat hl"><div className="k">Saved per year</div><div className="big">{usd(r.savingsAnnual)}</div></div>
       </section>
 
+      {r.currentMonthly > 0 && r.savingsMonthly / r.currentMonthly > 0.8 && (
+        <div className="card" role="note">
+          <strong>That is a very large gap.</strong> It usually means a top-tier model is doing an easy job, but it can also mean the inputs are off. Compare &ldquo;You pay now&rdquo; with your actual invoice, and test the cheaper model on about 50 of your real prompts before trusting it.
+        </div>
+      )}
       {flat && (
         <div className="card">
           <p>We would rather be honest than invent savings: at {usd(r.savingsMonthly)} a month, the effort of switching is not worth it yet. Prices move often.</p>
@@ -55,6 +60,18 @@ export default async function Report({ params }: Props) {
       <h2>Where the savings come from</h2>
       <div className="card"><LeverChart levers={r.levers} /></div>
       <p className="sub" style={{ fontSize: ".85rem" }}>Order applied: model downgrade, then routing, then caching, then batch, then Meterline&rsquo;s flat 20% on what is left. Each step works on the cost the previous one left, so nothing is counted twice.</p>
+
+      <h2>Before you trust this number</h2>
+      <section className="card" aria-label="How to read this report">
+        <ul style={{ margin: 0, paddingLeft: "1.2em" }}>
+          <li><strong>Check the starting point.</strong> &ldquo;You pay now&rdquo; should be close to your real invoice. If it is not, correct the token counts and recalculate.</li>
+          <li><strong>Prices</strong> come from each provider&rsquo;s public pricing page, last checked 15 December 2026. Sources and dates: PRICING_SOURCES.md.</li>
+          <li><strong>&ldquo;Good enough&rdquo;</strong> is a rule, not a test on your data: each model gets a quality tier per task type from its size class (MODEL_TIERS.md). Run your own prompts before switching.</li>
+          <li><strong>Not included:</strong> engineering time, prompt rewrites and evaluation cost. Net savings will be lower.</li>
+          <li><strong>Who we are:</strong> Meterline sells committed model capacity. The 20% line is Meterline&rsquo;s own offer, shown in gold, separate from the savings you can get on your own.</li>
+          <li><strong>Your data:</strong> your numbers live only in this page&rsquo;s link. We keep your email only if you ask us to save the report.</li>
+        </ul>
+      </section>
 
       <h2>Line by line</h2>
       {r.lines.map((l, i) => (
