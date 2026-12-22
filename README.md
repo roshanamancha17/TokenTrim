@@ -33,4 +33,4 @@ Deploy: hosted on Vercel (any Next.js host works). Add the env vars, then run `s
 6. **Gap:** no mid-tier open-weight model, because no Llama model has a public serverless price (see PRICING_SOURCES.md).
 
 ## Docs
-ARCHITECTURE · BUILD_LOG · RETRO · TESTS · PRICING_SOURCES · MODEL_TIERS · PROMPTS · GTM · UNIT_ECONOMICS · CUSTOMER_CONVERSATIONS · LANDING_COPY · METRICS
+ARCHITECTURE · DEVLOG · RETRO · TESTS · PRICING_SOURCES · MODEL_TIERS · PROMPTS · GTM · UNIT_ECONOMICS · CUSTOMER_CONVERSATIONS · USER_INTERVIEWS · LANDING_COPY · METRICS

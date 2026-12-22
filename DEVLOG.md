@@ -18,7 +18,7 @@
 
 > Add an entry for every other day of your six-day window from what you really did. A day with no work is "Hours worked: 0" plus the reason.
 
-## Assumptions recorded (from the brief: "write it in BUILD_LOG.md and move on")
+## Assumptions recorded (from the brief: "write it in DEVLOG.md and move on")
 - Open-weight model: Llama has no public serverless price on Groq/Together on 2026-12-15, so Meta Muse models on Together are used (flagship + small only).
 - Mistral "mid" = Mistral Small 4 (no Medium row on pricing page).
 - DeepSeek priced at peak-hour rates (conservative).
